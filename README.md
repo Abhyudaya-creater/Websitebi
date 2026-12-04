@@ -2,10 +2,6 @@
 
 Live synthetic diagnostic data pipeline and business intelligence platform for **Klaticrete** (`myklaticrete.com`).
 
-* **GCP Project**: `martech-end-to-end-bi-project`
-* **Central Data Store**: Google BigQuery (`martech-end-to-end-bi-project.klaticrete_website_bi`)
-* **Spreadsheet ID**: Configured via `GOOGLE_SHEET_ID` in `.env`
-* **BI Dashboard**: Looker Studio (`Klaticrete Live Website BI`)
 
 ---
 
