@@ -1,0 +1,604 @@
+[
+  {
+    "url": "https://myklaticrete.com/",
+    "test_run_id": "diag_live_pw_20261015_112151",
+    "final_url": "https://myklaticrete.com/",
+    "http_status": 200,
+    "duration_ms": 5619.73,
+    "page_title": "MYK LATICRETE Tile Adhesive & Stone Fixing Solutions",
+    "console_errors_count": 0,
+    "failed_requests_count": 0,
+    "seo_signals": {
+      "meta_description": "MYK LATICRETE offers tile fixing solutions, including best tile adhesives, grouts, stone care, and tools from leading tile adhesive manufacturers in India.",
+      "meta_robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "canonical_url": "https://myklaticrete.com/",
+      "h1_count": 1
+    },
+    "accessibility_signals": {
+      "images_without_alt": 0,
+      "form_controls_unlabeled": 10,
+      "html_lang": "en"
+    },
+    "functional_checks": {},
+    "health_assessment": {
+      "overall_status": "HEALTHY_WITH_WARNINGS",
+      "highest_priority": "P2",
+      "total_findings": 1,
+      "reasons": [
+        "Core website is healthy and functional. Non-critical observations present in: Accessibility (1 issue)."
+      ],
+      "categories": {
+        "core_reliability": {
+          "status": "HEALTHY",
+          "issue_count": 0,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 0,
+          "summary": "Core page document loaded successfully (HTTP 200) and rendered."
+        },
+        "marketing_measurement": {
+          "status": "HEALTHY",
+          "issue_count": 0,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 0,
+          "summary": "Marketing and analytics telemetry verified without failures."
+        },
+        "performance": {
+          "status": "HEALTHY",
+          "issue_count": 0,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 0,
+          "summary": "Navigation timing and latencies within expected thresholds."
+        },
+        "seo": {
+          "status": "HEALTHY",
+          "issue_count": 0,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 0,
+          "summary": "Required indexability signals and metadata verified."
+        },
+        "accessibility": {
+          "status": "HEALTHY_WITH_WARNINGS",
+          "issue_count": 1,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 1,
+          "summary": "1 non-critical observation(s) recorded."
+        }
+      }
+    },
+    "findings": [
+      {
+        "category": "ACCESSIBILITY",
+        "legacy_category": "dom",
+        "severity": "low",
+        "title": "Lazy-loaded images missing explicit width/height dimensions",
+        "confidence": "observation",
+        "priority": "P3",
+        "business_impact": "1 image(s) lack explicit width and height dimensions, causing cumulative layout shifts (CLS).",
+        "recommended_action": "Add width and height attributes or CSS aspect-ratio to prevent unexpected visual jumps.",
+        "classification_reason": "1 image element(s) lack explicit dimensions."
+      }
+    ]
+  },
+  {
+    "url": "https://myklaticrete.com/locate-dealer/",
+    "test_run_id": "diag_live_pw_20261015_112157",
+    "final_url": "https://myklaticrete.com/locate-dealer/",
+    "http_status": 404,
+    "duration_ms": 3793.07,
+    "page_title": "Page not found - MYK Laticrete",
+    "console_errors_count": 1,
+    "failed_requests_count": 3,
+    "seo_signals": {
+      "meta_description": "",
+      "meta_robots": "noindex, follow",
+      "canonical_url": "",
+      "h1_count": 1
+    },
+    "accessibility_signals": {
+      "images_without_alt": 0,
+      "form_controls_unlabeled": 10,
+      "html_lang": "en"
+    },
+    "functional_checks": {
+      "dealer_locator_form_present": true
+    },
+    "health_assessment": {
+      "overall_status": "CRITICAL",
+      "highest_priority": "P0",
+      "total_findings": 6,
+      "reasons": [
+        "Main navigation failed (HTTP 404: unreachable).",
+        "Target document returned HTTP 404 Not Found."
+      ],
+      "categories": {
+        "core_reliability": {
+          "status": "CRITICAL",
+          "issue_count": 3,
+          "critical_count": 2,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 1,
+          "summary": "Main navigation failed (HTTP 404: unreachable)."
+        },
+        "marketing_measurement": {
+          "status": "HEALTHY_WITH_WARNINGS",
+          "issue_count": 2,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 2,
+          "low_count": 0,
+          "summary": "2 non-critical observation(s) recorded."
+        },
+        "performance": {
+          "status": "HEALTHY",
+          "issue_count": 0,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 0,
+          "summary": "Navigation timing and latencies within expected thresholds."
+        },
+        "seo": {
+          "status": "HEALTHY_WITH_WARNINGS",
+          "issue_count": 1,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 1,
+          "summary": "1 non-critical observation(s) recorded."
+        },
+        "accessibility": {
+          "status": "HEALTHY_WITH_WARNINGS",
+          "issue_count": 1,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 1,
+          "summary": "1 non-critical observation(s) recorded."
+        }
+      }
+    },
+    "findings": [
+      {
+        "category": "CORE_RELIABILITY",
+        "legacy_category": "javascript",
+        "severity": "low",
+        "title": "Console ConsoleError: Failed to load resource: the server responded with a status of 404 ()",
+        "confidence": "confirmed",
+        "priority": "P3",
+        "business_impact": "Browser console log/error recorded. No confirmed degradation of primary user journeys.",
+        "recommended_action": "Review browser console output during page testing.",
+        "classification_reason": "Browser console error: Failed to load resource: the server responded with a status "
+      },
+      {
+        "category": "CORE_RELIABILITY",
+        "legacy_category": "network",
+        "severity": "critical",
+        "title": "HTTP 404 on GET /locate-dealer/",
+        "confidence": "confirmed",
+        "priority": "P0",
+        "business_impact": "Main page URL returned HTTP 404 Not Found. Landing page is missing or misrouted.",
+        "recommended_action": "Verify web server routing rules, rewrite directives, and published permalink status.",
+        "classification_reason": "Target document returned HTTP 404 Not Found."
+      },
+      {
+        "category": "MARKETING_MEASUREMENT",
+        "legacy_category": "network",
+        "severity": "medium",
+        "title": "Network failure on POST /ccm/collect",
+        "confidence": "confirmed",
+        "priority": "P2",
+        "business_impact": "Consent-management telemetry beacon (/ccm/collect) failed or returned an error. Core page functionality remains intact. Consent state synchronization across external scripts requires verification.",
+        "recommended_action": "Check consent management platform (CMP) configuration, CDN proxy rules for /ccm/collect, and server response.",
+        "classification_reason": "Cookie consent telemetry beacon (/ccm/collect) failed (net::ERR_ABORTED). Core page accessible."
+      },
+      {
+        "category": "MARKETING_MEASUREMENT",
+        "legacy_category": "network",
+        "severity": "medium",
+        "title": "Network failure on POST /rmkt/collect/18078917180/",
+        "confidence": "confirmed",
+        "priority": "P2",
+        "business_impact": "Observed failure or client-side abort on Google Ads remarketing collection request. Core page navigation succeeded. In headless browser lab sessions, client-side blocking or missing cookie consent frequently prevents beacon transmission without indicating production conversion loss.",
+        "recommended_action": "Inspect Google Ads remarketing tag trigger in GTM and verify endpoint is not blocked by ad blockers or WAF rules.",
+        "classification_reason": "Advertising remarketing beacon (Google Ads remarketing collection endpoint) failed (net::ERR_ABORTED). Core page accessible."
+      },
+      {
+        "category": "ACCESSIBILITY",
+        "legacy_category": "dom",
+        "severity": "low",
+        "title": "Lazy-loaded images missing explicit width/height dimensions",
+        "confidence": "observation",
+        "priority": "P3",
+        "business_impact": "1 image(s) lack explicit width and height dimensions, causing cumulative layout shifts (CLS).",
+        "recommended_action": "Add width and height attributes or CSS aspect-ratio to prevent unexpected visual jumps.",
+        "classification_reason": "1 image element(s) lack explicit dimensions."
+      },
+      {
+        "category": "SEO",
+        "legacy_category": "seo",
+        "severity": "low",
+        "title": "Missing Meta Description Tag",
+        "confidence": "confirmed",
+        "priority": "P2",
+        "business_impact": "Meta description tag is absent. Search engines will auto-generate snippets, potentially reducing search click-through rate (CTR).",
+        "recommended_action": "Configure a compelling 140-160 character meta description in SEO plugin/theme.",
+        "classification_reason": "HTML head lacks meta[name='description'] tag."
+      }
+    ]
+  },
+  {
+    "url": "https://myklaticrete.com/product-category/tile-adhesive/",
+    "test_run_id": "diag_live_pw_20261015_112201",
+    "final_url": "https://media.myklaticrete.com/mykl/2024/08/Tile-Adhesive.png",
+    "http_status": 200,
+    "duration_ms": 918.69,
+    "page_title": "Tile-Adhesive.png (294\u00d7229)",
+    "console_errors_count": 0,
+    "failed_requests_count": 0,
+    "seo_signals": {
+      "meta_description": "",
+      "meta_robots": "",
+      "canonical_url": "",
+      "h1_count": 0
+    },
+    "accessibility_signals": {
+      "images_without_alt": 1,
+      "form_controls_unlabeled": 0,
+      "html_lang": ""
+    },
+    "functional_checks": {
+      "product_items_present": false
+    },
+    "health_assessment": {
+      "overall_status": "DEGRADED",
+      "highest_priority": "P1",
+      "total_findings": 5,
+      "reasons": [
+        "Core functionality has high-severity impairment (e.g. fatal script in interactive journey)."
+      ],
+      "categories": {
+        "core_reliability": {
+          "status": "DEGRADED",
+          "issue_count": 1,
+          "critical_count": 0,
+          "high_count": 1,
+          "medium_count": 0,
+          "low_count": 0,
+          "summary": "1 high-severity issue(s) observed in core reliability."
+        },
+        "marketing_measurement": {
+          "status": "HEALTHY",
+          "issue_count": 0,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 0,
+          "summary": "Marketing and analytics telemetry verified without failures."
+        },
+        "performance": {
+          "status": "HEALTHY",
+          "issue_count": 0,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 0,
+          "summary": "Navigation timing and latencies within expected thresholds."
+        },
+        "seo": {
+          "status": "HEALTHY_WITH_WARNINGS",
+          "issue_count": 2,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 2,
+          "summary": "2 non-critical observation(s) recorded."
+        },
+        "accessibility": {
+          "status": "HEALTHY_WITH_WARNINGS",
+          "issue_count": 2,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 2,
+          "summary": "2 non-critical observation(s) recorded."
+        }
+      }
+    },
+    "findings": [
+      {
+        "category": "ACCESSIBILITY",
+        "legacy_category": "dom",
+        "severity": "low",
+        "title": "Lazy-loaded images missing explicit width/height dimensions",
+        "confidence": "observation",
+        "priority": "P3",
+        "business_impact": "1 image(s) lack explicit width and height dimensions, causing cumulative layout shifts (CLS).",
+        "recommended_action": "Add width and height attributes or CSS aspect-ratio to prevent unexpected visual jumps.",
+        "classification_reason": "1 image element(s) lack explicit dimensions."
+      },
+      {
+        "category": "SEO",
+        "legacy_category": "seo",
+        "severity": "low",
+        "title": "Missing Meta Description Tag",
+        "confidence": "confirmed",
+        "priority": "P2",
+        "business_impact": "Meta description tag is absent. Search engines will auto-generate snippets, potentially reducing search click-through rate (CTR).",
+        "recommended_action": "Configure a compelling 140-160 character meta description in SEO plugin/theme.",
+        "classification_reason": "HTML head lacks meta[name='description'] tag."
+      },
+      {
+        "category": "SEO",
+        "legacy_category": "seo",
+        "severity": "low",
+        "title": "Missing <h1> Top-Level Heading",
+        "confidence": "confirmed",
+        "priority": "P3",
+        "business_impact": "Page lacks a top-level <h1> heading. Semantic hierarchy is incomplete for crawlers and screen readers.",
+        "recommended_action": "Ensure exactly one descriptive <h1> element is present in main content area.",
+        "classification_reason": "No <h1> element detected in page DOM."
+      },
+      {
+        "category": "ACCESSIBILITY",
+        "legacy_category": "accessibility",
+        "severity": "low",
+        "title": "1 Image(s) Missing Alt Attributes",
+        "confidence": "confirmed",
+        "priority": "P3",
+        "business_impact": "1 image(s) lack alternative text (alt attributes). Screen reader users cannot understand image content.",
+        "recommended_action": "Provide concise, descriptive alt attributes for meaningful images and empty alt='' for decorative assets.",
+        "classification_reason": "Detected 1 <img> element(s) missing alt attribute."
+      },
+      {
+        "category": "CORE_RELIABILITY",
+        "legacy_category": "network",
+        "severity": "high",
+        "title": "Delivery Mismatch: Transport succeeded (HTTP 200), but delivered unexpected con",
+        "confidence": "confirmed",
+        "priority": "P1",
+        "business_impact": "Expected HTML webpage page redirected to a static media file (Tile-Adhesive.png). Visitors expecting an interactive product catalog or web content are presented with an isolated media asset without navigation.",
+        "recommended_action": "Update server redirect or rewrite rules to point the category URL to the active HTML landing page instead of the image attachment.",
+        "classification_reason": "Transport succeeded (HTTP 200), but delivered unexpected content-type 'image/png' for expected webpage page."
+      }
+    ]
+  },
+  {
+    "url": "https://myklaticrete.com/product-category/tile-grout/",
+    "test_run_id": "diag_live_pw_20261015_112203",
+    "final_url": "https://myklaticrete.com/products/application-tools/tile-grout-float/",
+    "http_status": 200,
+    "duration_ms": 2847.58,
+    "page_title": "Tile Grout Float for Smooth Even Grout Application",
+    "console_errors_count": 0,
+    "failed_requests_count": 2,
+    "seo_signals": {
+      "meta_description": "Ensure clean, consistent grout lines with the MYK LATICRETE Tile Grout Float, which is rugged, easy\u2011to\u2011use and built for highly reliable tiling jobs every time.",
+      "meta_robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "canonical_url": "https://myklaticrete.com/products/application-tools/tile-grout-float/",
+      "h1_count": 1
+    },
+    "accessibility_signals": {
+      "images_without_alt": 0,
+      "form_controls_unlabeled": 14,
+      "html_lang": "en"
+    },
+    "functional_checks": {
+      "product_items_present": false
+    },
+    "health_assessment": {
+      "overall_status": "HEALTHY_WITH_WARNINGS",
+      "highest_priority": "P2",
+      "total_findings": 3,
+      "reasons": [
+        "Core website is healthy and functional. Non-critical observations present in: Marketing Measurement (2 issue), Accessibility (1 issue)."
+      ],
+      "categories": {
+        "core_reliability": {
+          "status": "HEALTHY",
+          "issue_count": 0,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 0,
+          "summary": "Core page document loaded successfully (HTTP 200) and rendered."
+        },
+        "marketing_measurement": {
+          "status": "HEALTHY_WITH_WARNINGS",
+          "issue_count": 2,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 2,
+          "low_count": 0,
+          "summary": "2 non-critical observation(s) recorded."
+        },
+        "performance": {
+          "status": "HEALTHY",
+          "issue_count": 0,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 0,
+          "summary": "Navigation timing and latencies within expected thresholds."
+        },
+        "seo": {
+          "status": "HEALTHY",
+          "issue_count": 0,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 0,
+          "summary": "Required indexability signals and metadata verified."
+        },
+        "accessibility": {
+          "status": "HEALTHY_WITH_WARNINGS",
+          "issue_count": 1,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 1,
+          "summary": "1 non-critical observation(s) recorded."
+        }
+      }
+    },
+    "findings": [
+      {
+        "category": "MARKETING_MEASUREMENT",
+        "legacy_category": "network",
+        "severity": "medium",
+        "title": "Network failure on POST /rmkt/collect/18078917180/",
+        "confidence": "confirmed",
+        "priority": "P2",
+        "business_impact": "Observed failure or client-side abort on Google Ads remarketing collection request. Core page navigation succeeded. In headless browser lab sessions, client-side blocking or missing cookie consent frequently prevents beacon transmission without indicating production conversion loss.",
+        "recommended_action": "Inspect Google Ads remarketing tag trigger in GTM and verify endpoint is not blocked by ad blockers or WAF rules.",
+        "classification_reason": "Advertising remarketing beacon (Google Ads remarketing collection endpoint) failed (net::ERR_ABORTED). Core page accessible."
+      },
+      {
+        "category": "MARKETING_MEASUREMENT",
+        "legacy_category": "network",
+        "severity": "medium",
+        "title": "Network failure on POST /ccm/collect",
+        "confidence": "confirmed",
+        "priority": "P2",
+        "business_impact": "Consent-management telemetry beacon (/ccm/collect) failed or returned an error. Core page functionality remains intact. Consent state synchronization across external scripts requires verification.",
+        "recommended_action": "Check consent management platform (CMP) configuration, CDN proxy rules for /ccm/collect, and server response.",
+        "classification_reason": "Cookie consent telemetry beacon (/ccm/collect) failed (net::ERR_ABORTED). Core page accessible."
+      },
+      {
+        "category": "ACCESSIBILITY",
+        "legacy_category": "dom",
+        "severity": "low",
+        "title": "Lazy-loaded images missing explicit width/height dimensions",
+        "confidence": "observation",
+        "priority": "P3",
+        "business_impact": "2 image(s) lack explicit width and height dimensions, causing cumulative layout shifts (CLS).",
+        "recommended_action": "Add width and height attributes or CSS aspect-ratio to prevent unexpected visual jumps.",
+        "classification_reason": "2 image element(s) lack explicit dimensions."
+      }
+    ]
+  },
+  {
+    "url": "https://myklaticrete.com/contact-us/",
+    "test_run_id": "diag_live_pw_20261015_112206",
+    "final_url": "https://myklaticrete.com/contact-us/",
+    "http_status": 200,
+    "duration_ms": 2783.08,
+    "page_title": "Contact - MYK LATICRETE",
+    "console_errors_count": 0,
+    "failed_requests_count": 2,
+    "seo_signals": {
+      "meta_description": "Connect with MYK LATICRETE for sales inquiries or technical support. We're committed to providing an exceptional customer service!",
+      "meta_robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "canonical_url": "https://myklaticrete.com/contact-us/",
+      "h1_count": 1
+    },
+    "accessibility_signals": {
+      "images_without_alt": 0,
+      "form_controls_unlabeled": 17,
+      "html_lang": "en"
+    },
+    "functional_checks": {
+      "contact_form_present": true
+    },
+    "health_assessment": {
+      "overall_status": "HEALTHY_WITH_WARNINGS",
+      "highest_priority": "P2",
+      "total_findings": 3,
+      "reasons": [
+        "Core website is healthy and functional. Non-critical observations present in: Marketing Measurement (2 issue), Accessibility (1 issue)."
+      ],
+      "categories": {
+        "core_reliability": {
+          "status": "HEALTHY",
+          "issue_count": 0,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 0,
+          "summary": "Core page document loaded successfully (HTTP 200) and rendered."
+        },
+        "marketing_measurement": {
+          "status": "HEALTHY_WITH_WARNINGS",
+          "issue_count": 2,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 2,
+          "low_count": 0,
+          "summary": "2 non-critical observation(s) recorded."
+        },
+        "performance": {
+          "status": "HEALTHY",
+          "issue_count": 0,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 0,
+          "summary": "Navigation timing and latencies within expected thresholds."
+        },
+        "seo": {
+          "status": "HEALTHY",
+          "issue_count": 0,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 0,
+          "summary": "Required indexability signals and metadata verified."
+        },
+        "accessibility": {
+          "status": "HEALTHY_WITH_WARNINGS",
+          "issue_count": 1,
+          "critical_count": 0,
+          "high_count": 0,
+          "medium_count": 0,
+          "low_count": 1,
+          "summary": "1 non-critical observation(s) recorded."
+        }
+      }
+    },
+    "findings": [
+      {
+        "category": "MARKETING_MEASUREMENT",
+        "legacy_category": "network",
+        "severity": "medium",
+        "title": "Network failure on POST /ccm/collect",
+        "confidence": "confirmed",
+        "priority": "P2",
+        "business_impact": "Consent-management telemetry beacon (/ccm/collect) failed or returned an error. Core page functionality remains intact. Consent state synchronization across external scripts requires verification.",
+        "recommended_action": "Check consent management platform (CMP) configuration, CDN proxy rules for /ccm/collect, and server response.",
+        "classification_reason": "Cookie consent telemetry beacon (/ccm/collect) failed (net::ERR_ABORTED). Core page accessible."
+      },
+      {
+        "category": "MARKETING_MEASUREMENT",
+        "legacy_category": "network",
+        "severity": "medium",
+        "title": "Network failure on POST /rmkt/collect/18078917180/",
+        "confidence": "confirmed",
+        "priority": "P2",
+        "business_impact": "Observed failure or client-side abort on Google Ads remarketing collection request. Core page navigation succeeded. In headless browser lab sessions, client-side blocking or missing cookie consent frequently prevents beacon transmission without indicating production conversion loss.",
+        "recommended_action": "Inspect Google Ads remarketing tag trigger in GTM and verify endpoint is not blocked by ad blockers or WAF rules.",
+        "classification_reason": "Advertising remarketing beacon (Google Ads remarketing collection endpoint) failed (net::ERR_ABORTED). Core page accessible."
+      },
+      {
+        "category": "ACCESSIBILITY",
+        "legacy_category": "dom",
+        "severity": "low",
+        "title": "Lazy-loaded images missing explicit width/height dimensions",
+        "confidence": "observation",
+        "priority": "P3",
+        "business_impact": "1 image(s) lack explicit width and height dimensions, causing cumulative layout shifts (CLS).",
+        "recommended_action": "Add width and height attributes or CSS aspect-ratio to prevent unexpected visual jumps.",
+        "classification_reason": "1 image element(s) lack explicit dimensions."
+      }
+    ]
+  }
+]

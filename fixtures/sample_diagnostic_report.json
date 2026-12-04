@@ -1,0 +1,137 @@
+{
+  "test_run_id": "diag_klaticrete_20261015_022206",
+  "tested_url": "https://myklaticrete.com/",
+  "final_url": "https://myklaticrete.com/",
+  "page_title": "MYK LATICRETE Tile Adhesive & Stone Fixing Solutions",
+  "test_timestamp": "2026-10-15T02:22:06+05:30",
+  "environment": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "viewport": {
+      "width": 807,
+      "height": 674,
+      "device_pixel_ratio": 1.25
+    },
+    "device_profile": "desktop",
+    "security_and_cdn": {
+      "server": "Sucuri/Cloudproxy",
+      "edge_cache_status": "HIT",
+      "myk_cache_status": "HIT",
+      "protocol": "HTTP/3 / HTTP/2 capable (alt-svc: h3=\":443\")",
+      "hsts_preload": true
+    }
+  },
+  "console_errors": [
+    {
+      "type": "error",
+      "error_name": "ReferenceError",
+      "message": "Uncaught ReferenceError: initAll is not defined",
+      "locations": [
+        "inline script on https://myklaticrete.com/:56:57",
+        "inline script on https://myklaticrete.com/:99:11"
+      ],
+      "root_cause_evidence": "An inline IIFE script intended to dynamically load 'intl-tel-input' binds 'script.onload = initAll' and attaches event listeners for 'wpcf7domloaded' and 'wpcf7invalid' calling 'initAll', concluding with a direct invocation 'initAll();'. However, 'initAll' is neither defined nor imported in the script scope, causing immediate uncaught script termination upon DOM parse.",
+      "confirmed": true
+    }
+  ],
+  "console_warnings_and_issues": [
+    {
+      "type": "warn",
+      "source": "https://cdn.yellowmessenger.com/plugin/widget-v2/latest/dist/widget.min.js?v=v0.55.4_1790753450043:2:525781",
+      "message": "ym_warn :: Could not send analytics event: uid not found"
+    },
+    {
+      "type": "issue",
+      "code": "LazyLoadedImagesMissingDimensions",
+      "count": 51,
+      "description": "51 lazy-loaded images lack explicit dimensions"
+    },
+    {
+      "type": "issue",
+      "code": "MissingAutocompleteAttribute",
+      "count": 1,
+      "description": "An element doesn’t have an autocomplete attribute"
+    }
+  ],
+  "failed_requests": [],
+  "network_summary": {
+    "total_requests": 144,
+    "failed_requests_count": 0,
+    "status_distribution": {
+      "200": 131,
+      "204": 5,
+      "302": 3,
+      "304": 5
+    },
+    "redirect_details": [
+      {
+        "source": "https://app.yellow.ai/api/blob-proxy/render/uploads/YWNmYjlhZGYtYzJiMC00NTlmLTkwMDgtYmI3NmJmMjNhNWNhLnBuZw==",
+        "status": 302,
+        "destination": "AWS S3 / Yellow AI MinIO CDN asset bucket"
+      }
+    ]
+  },
+  "performance_findings": {
+    "navigation_timing_ms": {
+      "time_to_first_byte_ttfb": 787.0,
+      "dom_content_loaded": 2222.3,
+      "load_event_end": 2702.8,
+      "total_duration": 2702.8
+    },
+    "rendering_metrics_ms": {
+      "first_paint": 1996.0,
+      "first_contentful_paint": 1996.0,
+      "observed_layout_shift_score": 0.0
+    },
+    "payload_stats": {
+      "active_resources_evaluated": 108,
+      "compressed_wire_transfer_bytes": 441637,
+      "uncompressed_decoded_bytes": 1805865
+    },
+    "lighthouse_snapshot_scores": {
+      "best_practices": 100,
+      "accessibility": 82,
+      "seo": 67,
+      "agentic_browsing": 0
+    },
+    "key_performance_bottlenecks": [
+      {
+        "issue": "Slow third-party script blocking",
+        "resource": "https://moderate.cleantalk.org/ct-bot-detector-wrapper.js",
+        "observed_duration_ms": 1506
+      },
+      {
+        "issue": "Render-blocking CSS delivery",
+        "resource": "wp-content/themes/myk-child/assets/css/style.css",
+        "observed_duration_ms": 1258
+      }
+    ],
+    "lighthouse_audit_failures": [
+      {
+        "audit": "meta-viewport",
+        "category": "SEO / Accessibility",
+        "evidence": "[user-scalable=\"no\"] is used in the <meta name=\"viewport\"> element"
+      },
+      {
+        "audit": "aria-hidden-focus",
+        "category": "Accessibility",
+        "evidence": "[aria-hidden=\"true\"] elements contain focusable descendents"
+      },
+      {
+        "audit": "color-contrast",
+        "category": "Accessibility",
+        "evidence": "Background and foreground colors do not have a sufficient contrast ratio."
+      },
+      {
+        "audit": "crawlable-anchors",
+        "category": "SEO",
+        "evidence": "Links are not crawlable"
+      }
+    ]
+  },
+  "limitations": [
+    "Test was conducted strictly as a non-authenticated, read-only diagnostic on the public homepage.",
+    "Form submissions, interactive transactional calculators, customer logins, and backend administrative endpoints were deliberately excluded to maintain production safety.",
+    "Network performance metrics represent single-session synthetic metrics from the current host environment and may vary depending on local bandwidth, regional ISP latency, and CDN edge cache temperature.",
+    "No mutations, clicks on destructive controls, or modifications to production data were executed."
+  ]
+}

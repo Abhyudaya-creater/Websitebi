@@ -1,0 +1,619 @@
+{
+  "v_website_health_command_center": {
+    "view_name": "v_website_health_command_center",
+    "table_id": "v_website_health_command_center",
+    "view_query": "SELECT\n          r.test_run_id,\n          r.test_timestamp,\n          -- Non-negative freshness guard\n          GREATEST(0, TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), r.test_timestamp, MINUTE)) AS minutes_since_test,\n          GREATEST(0, TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), r.test_timestamp, HOUR)) AS hours_since_test,\n          CASE\n            WHEN r.test_timestamp > CURRENT_TIMESTAMP() THEN 'Just now'\n            WHEN TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), r.test_timestamp, MINUTE) < 60 \n              THEN CONCAT(CAST(TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), r.test_timestamp, MINUTE) AS STRING), ' min ago')\n            WHEN TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), r.test_timestamp, HOUR) < 24 \n              THEN CONCAT(CAST(TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), r.test_timestamp, HOUR) AS STRING), ' hours ago')\n            ELSE CONCAT(CAST(TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), r.test_timestamp, DAY) AS STRING), ' days ago')\n          END AS freshness_label,\n          r.tested_url,\n          r.final_url,\n          r.page_title,\n          r.browser_version,\n          r.device_profile,\n          r.run_status,\n          r.duration_ms,\n          ROUND(r.duration_ms / 1000.0, 2) AS duration_seconds,\n          r.console_error_count,\n          r.failed_request_count,\n          CASE\n            WHEN r.failed_request_count > 0 THEN 'Critical'\n            WHEN r.console_error_count > 0 THEN 'Warning'\n            WHEN r.run_status = 'SUCCESS' THEN 'Healthy'\n            ELSE 'Unknown'\n          END AS health_status,\n          -- Granular issue counts from issue register\n          (SELECT COUNT(1) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.issue_register` WHERE status IN ('open', 'reopened')) AS active_issues_count,\n          (SELECT COUNT(1) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.issue_register` WHERE status IN ('open', 'reopened') AND severity = 'critical') AS critical_issues_count,\n          (SELECT COUNT(1) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.issue_register` WHERE status IN ('open', 'reopened') AND severity = 'high') AS high_issues_count,\n          (SELECT COUNT(1) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.issue_register` WHERE status IN ('open', 'reopened') AND severity = 'medium') AS medium_issues_count,\n          (SELECT COUNT(1) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.issue_register` WHERE status IN ('open', 'reopened') AND severity = 'low') AS low_issues_count,\n          (SELECT COUNT(1) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.issue_register` WHERE status IN ('open', 'reopened') AND severity IN ('critical', 'high')) AS critical_high_issues_count,\n          -- URL Coverage metrics (distinct enabled URLs tested in last 24h)\n          (SELECT COUNT(1) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.url_inventory` WHERE enabled = TRUE) AS total_enabled_urls,\n          (SELECT COUNT(DISTINCT r2.tested_url) \n           FROM `martech-end-to-end-bi-project.klaticrete_website_bi.test_runs` r2\n           INNER JOIN `martech-end-to-end-bi-project.klaticrete_website_bi.url_inventory` u2 ON r2.tested_url = u2.url\n           WHERE u2.enabled = TRUE \n             AND r2.test_run_id != 'test_001'\n             AND r2.run_status = 'SUCCESS'\n             AND r2.test_timestamp >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 24 HOUR)\n          ) AS total_tested_urls,\n          ROUND(\n            SAFE_DIVIDE(\n              (SELECT COUNT(DISTINCT r2.tested_url) \n               FROM `martech-end-to-end-bi-project.klaticrete_website_bi.test_runs` r2\n               INNER JOIN `martech-end-to-end-bi-project.klaticrete_website_bi.url_inventory` u2 ON r2.tested_url = u2.url\n               WHERE u2.enabled = TRUE \n                 AND r2.test_run_id != 'test_001'\n                 AND r2.run_status = 'SUCCESS'\n                 AND r2.test_timestamp >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 24 HOUR)),\n              NULLIF((SELECT COUNT(1) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.url_inventory` WHERE enabled = TRUE), 0)\n            ) * 100,\n            1\n          ) AS url_coverage_pct,\n          -- Deterministic latest-run selection\n          ROW_NUMBER() OVER(ORDER BY r.test_timestamp DESC) = 1 AS is_latest_run,\n          ROW_NUMBER() OVER(PARTITION BY r.tested_url ORDER BY r.test_timestamp DESC) = 1 AS is_latest_url_run,\n          CASE \n            WHEN r.test_run_id = 'test_001' THEN 'Synthetic Test'\n            WHEN r.test_run_id LIKE 'diag_%' THEN 'Headless Lab Diagnostic'\n            ELSE 'Automated Run'\n          END AS run_type,\n          'Browser lab test executed via headless Chrome DevTools. Not aggregate Real-User Monitoring (RUM).' AS lab_disclosure\n        FROM `martech-end-to-end-bi-project.klaticrete_website_bi.test_runs` r\n        WHERE r.test_run_id != 'test_001'",
+    "schema": [
+      {
+        "name": "test_run_id",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "test_timestamp",
+        "field_type": "TIMESTAMP",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "minutes_since_test",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "hours_since_test",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "freshness_label",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tested_url",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "final_url",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "page_title",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "browser_version",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "device_profile",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "run_status",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "duration_ms",
+        "field_type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "duration_seconds",
+        "field_type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "console_error_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "failed_request_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "health_status",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "active_issues_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "critical_issues_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "high_issues_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "medium_issues_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "low_issues_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "critical_high_issues_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "total_enabled_urls",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "total_tested_urls",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "url_coverage_pct",
+        "field_type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "is_latest_run",
+        "field_type": "BOOLEAN",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "is_latest_url_run",
+        "field_type": "BOOLEAN",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "run_type",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "lab_disclosure",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ]
+  },
+  "v_latest_website_health": {
+    "view_name": "v_latest_website_health",
+    "table_id": "v_latest_website_health",
+    "view_query": "SELECT *\n        FROM `martech-end-to-end-bi-project.klaticrete_website_bi.v_website_health_command_center`\n        WHERE is_latest_run = TRUE",
+    "schema": [
+      {
+        "name": "test_run_id",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "test_timestamp",
+        "field_type": "TIMESTAMP",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "minutes_since_test",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "hours_since_test",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "freshness_label",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tested_url",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "final_url",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "page_title",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "browser_version",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "device_profile",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "run_status",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "duration_ms",
+        "field_type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "duration_seconds",
+        "field_type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "console_error_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "failed_request_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "health_status",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "active_issues_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "critical_issues_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "high_issues_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "medium_issues_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "low_issues_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "critical_high_issues_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "total_enabled_urls",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "total_tested_urls",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "url_coverage_pct",
+        "field_type": "FLOAT",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "is_latest_run",
+        "field_type": "BOOLEAN",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "is_latest_url_run",
+        "field_type": "BOOLEAN",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "run_type",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "lab_disclosure",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ]
+  },
+  "v_issues_and_reliability": {
+    "view_name": "v_issues_and_reliability",
+    "table_id": "v_issues_and_reliability",
+    "view_query": "SELECT\n          i.issue_key,\n          i.title,\n          i.category,\n          i.severity,\n          CASE\n            WHEN i.severity = 'critical' THEN 1\n            WHEN i.severity = 'high' THEN 2\n            WHEN i.severity = 'medium' THEN 3\n            WHEN i.severity = 'low' THEN 4\n            ELSE 5\n          END AS severity_rank,\n          i.status,\n          CASE WHEN i.status IN ('open', 'reopened') THEN TRUE ELSE FALSE END AS is_active,\n          -- Explicit distinction between issues observed in latest test run vs historical open issues\n          CASE \n            WHEN i.last_seen_at = (SELECT MAX(test_timestamp) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.test_runs` WHERE test_run_id != 'test_001') \n            THEN TRUE \n            ELSE FALSE \n          END AS observed_in_latest_run,\n          i.occurrence_count,\n          i.first_seen_at,\n          i.last_seen_at,\n          TIMESTAMP_DIFF(i.last_seen_at, i.first_seen_at, DAY) AS days_active,\n          i.affected_urls,\n          i.owner,\n          i.recommended_action,\n          i.last_verified_at\n        FROM `martech-end-to-end-bi-project.klaticrete_website_bi.issue_register` i",
+    "schema": [
+      {
+        "name": "issue_key",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "title",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "category",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "severity",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "severity_rank",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "status",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "is_active",
+        "field_type": "BOOLEAN",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "observed_in_latest_run",
+        "field_type": "BOOLEAN",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "occurrence_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "first_seen_at",
+        "field_type": "TIMESTAMP",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "last_seen_at",
+        "field_type": "TIMESTAMP",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "days_active",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "affected_urls",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "owner",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "recommended_action",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "last_verified_at",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ]
+  },
+  "v_performance_intelligence": {
+    "view_name": "v_performance_intelligence",
+    "table_id": "v_performance_intelligence",
+    "view_query": "SELECT\n          f.finding_id,\n          f.test_run_id,\n          f.detected_at,\n          f.url,\n          f.title,\n          f.description,\n          f.evidence,\n          f.resource_url,\n          f.severity,\n          f.confidence,\n          f.suggested_action,\n          'Headless Lab Measurement' AS measurement_type,\n          'Measured via Chrome DevTools in single-session synthetic lab run; not aggregate RUM.' AS performance_disclosure\n        FROM `martech-end-to-end-bi-project.klaticrete_website_bi.findings` f\n        WHERE f.category = 'performance'",
+    "schema": [
+      {
+        "name": "finding_id",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "test_run_id",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "detected_at",
+        "field_type": "TIMESTAMP",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "url",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "title",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "description",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "evidence",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "resource_url",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "severity",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "confidence",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "suggested_action",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "measurement_type",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "performance_disclosure",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ]
+  },
+  "v_technical_diagnostics": {
+    "view_name": "v_technical_diagnostics",
+    "table_id": "v_technical_diagnostics",
+    "view_query": "SELECT\n          f.finding_id,\n          f.test_run_id,\n          f.issue_key,\n          f.detected_at,\n          f.url,\n          f.category,\n          f.severity,\n          f.title,\n          f.description,\n          f.evidence,\n          f.resource_url,\n          f.http_status,\n          f.confidence,\n          f.suggested_action,\n          f.source_tool,\n          r.tested_url,\n          r.browser_version,\n          r.device_profile\n        FROM `martech-end-to-end-bi-project.klaticrete_website_bi.findings` f\n        LEFT JOIN `martech-end-to-end-bi-project.klaticrete_website_bi.test_runs` r\n          ON f.test_run_id = r.test_run_id",
+    "schema": [
+      {
+        "name": "finding_id",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "test_run_id",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "issue_key",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "detected_at",
+        "field_type": "TIMESTAMP",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "url",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "category",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "severity",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "title",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "description",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "evidence",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "resource_url",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "http_status",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "confidence",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "suggested_action",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "source_tool",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "tested_url",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "browser_version",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "device_profile",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ]
+  },
+  "v_url_coverage_trends": {
+    "view_name": "v_url_coverage_trends",
+    "table_id": "v_url_coverage_trends",
+    "view_query": "SELECT\n          u.url,\n          u.page_type,\n          u.priority,\n          u.enabled,\n          u.test_profile,\n          u.owner,\n          COALESCE((SELECT MAX(r.test_timestamp) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.test_runs` r WHERE r.tested_url = u.url AND r.test_run_id != 'test_001'), u.last_tested_at) AS last_tested_at,\n          CASE\n            WHEN COALESCE((SELECT MAX(r.test_timestamp) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.test_runs` r WHERE r.tested_url = u.url AND r.test_run_id != 'test_001'), u.last_tested_at) IS NULL THEN 'Never Tested'\n            WHEN TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), COALESCE((SELECT MAX(r.test_timestamp) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.test_runs` r WHERE r.tested_url = u.url AND r.test_run_id != 'test_001'), u.last_tested_at), HOUR) <= 24 THEN 'Tested within 24h'\n            WHEN TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), COALESCE((SELECT MAX(r.test_timestamp) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.test_runs` r WHERE r.tested_url = u.url AND r.test_run_id != 'test_001'), u.last_tested_at), DAY) <= 7 THEN 'Tested within 7d'\n            ELSE 'Stale (>7d)'\n          END AS freshness_status,\n          (SELECT COUNT(DISTINCT r.test_run_id) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.test_runs` r WHERE r.tested_url = u.url AND r.test_run_id != 'test_001') AS total_test_runs_count,\n          (SELECT MAX(r.test_timestamp) FROM `martech-end-to-end-bi-project.klaticrete_website_bi.test_runs` r WHERE r.tested_url = u.url AND r.test_run_id != 'test_001') AS latest_test_timestamp\n        FROM `martech-end-to-end-bi-project.klaticrete_website_bi.url_inventory` u",
+    "schema": [
+      {
+        "name": "url",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "page_type",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "priority",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "enabled",
+        "field_type": "BOOLEAN",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "test_profile",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "owner",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "last_tested_at",
+        "field_type": "TIMESTAMP",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "freshness_status",
+        "field_type": "STRING",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "total_test_runs_count",
+        "field_type": "INTEGER",
+        "mode": "NULLABLE"
+      },
+      {
+        "name": "latest_test_timestamp",
+        "field_type": "TIMESTAMP",
+        "mode": "NULLABLE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://myklaticrete.com/schemas/diagnostic-report.schema.json",
+  "title": "KlaticreteDiagnosticReport",
+  "description": "Schema for live website diagnostic reports produced during browser testing.",
+  "type": "object",
+  "required": [
+    "test_run_id",
+    "tested_url",
+    "final_url",
+    "page_title",
+    "test_timestamp",
+    "console_errors",
+    "failed_requests"
+  ],
+  "properties": {
+    "test_run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier for the diagnostic execution run."
+    },
+    "schema_version": {
+      "type": "string",
+      "description": "Schema version of the diagnostic report.",
+      "default": "1.0.0"
+    },
+    "tested_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Initial target URL navigated to."
+    },
+    "final_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Final resolved URL after redirects."
+    },
+    "page_title": {
+      "type": "string",
+      "description": "Document title of the final resolved page."
+    },
+    "test_timestamp": {
+      "type": "string",
+      "description": "Timestamp when the diagnostic test was performed."
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "user_agent": { "type": "string" },
+        "viewport": {
+          "type": "object",
+          "properties": {
+            "width": { "type": ["number", "null"] },
+            "height": { "type": ["number", "null"] },
+            "device_pixel_ratio": { "type": ["number", "null"] }
+          }
+        },
+        "device_profile": { "type": "string" },
+        "security_and_cdn": {
+          "type": "object",
+          "properties": {
+            "server": { "type": "string" },
+            "edge_cache_status": { "type": "string" },
+            "myk_cache_status": { "type": "string" },
+            "protocol": { "type": "string" },
+            "hsts_preload": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "console_errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["message"],
+        "properties": {
+          "type": { "type": "string" },
+          "error_name": { "type": "string" },
+          "message": { "type": "string" },
+          "locations": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "root_cause_evidence": { "type": "string" },
+          "confirmed": { "type": "boolean" }
+        }
+      }
+    },
+    "console_warnings_and_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "source": { "type": "string" },
+          "code": { "type": "string" },
+          "count": { "type": "integer" },
+          "message": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "failed_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "url": { "type": "string" },
+          "method": { "type": "string" },
+          "http_status": { "type": ["integer", "null"] },
+          "error_text": { "type": "string" },
+          "resource_type": { "type": "string" }
+        }
+      }
+    },
+    "network_summary": {
+      "type": "object",
+      "properties": {
+        "total_requests": { "type": "integer" },
+        "failed_requests_count": { "type": "integer" },
+        "status_distribution": { "type": "object" },
+        "redirect_details": {
+          "type": "array",
+          "items": { "type": "object" }
+        }
+      }
+    },
+    "performance_findings": {
+      "type": "object",
+      "properties": {
+        "navigation_timing_ms": {
+          "type": "object",
+          "properties": {
+            "time_to_first_byte_ttfb": { "type": ["number", "null"] },
+            "dom_content_loaded": { "type": ["number", "null"] },
+            "load_event_end": { "type": ["number", "null"] },
+            "total_duration": { "type": ["number", "null"] }
+          }
+        },
+        "rendering_metrics_ms": {
+          "type": "object",
+          "properties": {
+            "first_paint": { "type": ["number", "null"] },
+            "first_contentful_paint": { "type": ["number", "null"] },
+            "observed_layout_shift_score": { "type": ["number", "null"] }
+          }
+        },
+        "payload_stats": {
+          "type": "object",
+          "properties": {
+            "active_resources_evaluated": { "type": ["integer", "null"] },
+            "compressed_wire_transfer_bytes": { "type": ["number", "null"] },
+            "uncompressed_decoded_bytes": { "type": ["number", "null"] }
+          }
+        },
+        "lighthouse_snapshot_scores": {
+          "type": "object",
+          "properties": {
+            "best_practices": { "type": ["number", "null"] },
+            "accessibility": { "type": ["number", "null"] },
+            "seo": { "type": ["number", "null"] },
+            "agentic_browsing": { "type": ["number", "null"] }
+          }
+        },
+        "key_performance_bottlenecks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "issue": { "type": "string" },
+              "resource": { "type": "string" },
+              "observed_duration_ms": { "type": ["number", "null"] },
+              "finding": { "type": "string" }
+            }
+          }
+        },
+        "lighthouse_audit_failures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "audit": { "type": "string" },
+              "category": { "type": "string" },
+              "evidence": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}

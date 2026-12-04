@@ -1,0 +1,79 @@
+{
+  "test_run_id": "diag_live_pw_20261015_041209",
+  "schema_version": "1.0.0",
+  "tested_url": "https://myklaticrete.com/",
+  "final_url": "https://myklaticrete.com/",
+  "page_title": "MYK LATICRETE Tile Adhesive & Stone Fixing Solutions",
+  "test_timestamp": "2026-10-15T04:12:09Z",
+  "environment": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "viewport": {
+      "width": 1280,
+      "height": 800,
+      "device_pixel_ratio": 1.0
+    },
+    "device_profile": "desktop",
+    "security_and_cdn": {
+      "server": "Sucuri/Cloudproxy",
+      "edge_cache_status": "HIT",
+      "myk_cache_status": "HIT",
+      "protocol": "HTTP/2",
+      "hsts_preload": true
+    }
+  },
+  "console_errors": [],
+  "console_warnings_and_issues": [
+    {
+      "type": "warn",
+      "source": "https://cdn.yellowmessenger.com/plugin/widget-v2/latest/dist/widget.min.js?v=v0.55.4_1790753450043:1:525780",
+      "message": "ym_warn :: Could not send analytics event: uid not found"
+    },
+    {
+      "type": "issue",
+      "code": "LazyLoadedImagesMissingDimensions",
+      "count": 1,
+      "description": "1 images lack explicit width/height dimensions"
+    }
+  ],
+  "failed_requests": [],
+  "network_summary": {
+    "total_requests": 108,
+    "failed_requests_count": 0,
+    "status_distribution": {
+      "200": 104,
+      "302": 3,
+      "304": 1
+    },
+    "redirect_details": []
+  },
+  "performance_findings": {
+    "navigation_timing_ms": {
+      "time_to_first_byte_ttfb": 91.1,
+      "dom_content_loaded": 963.7,
+      "load_event_end": 1389.2,
+      "total_duration": 1389.2
+    },
+    "rendering_metrics_ms": {
+      "first_paint": null,
+      "first_contentful_paint": null,
+      "observed_layout_shift_score": null
+    },
+    "payload_stats": {
+      "active_resources_evaluated": 108,
+      "compressed_wire_transfer_bytes": null,
+      "uncompressed_decoded_bytes": null
+    },
+    "lighthouse_snapshot_scores": {
+      "best_practices": null,
+      "accessibility": null,
+      "seo": null,
+      "agentic_browsing": null
+    },
+    "key_performance_bottlenecks": [],
+    "lighthouse_audit_failures": []
+  },
+  "limitations": [
+    "Standalone headless Playwright execution without full simulated user interactions."
+  ],
+  "duration_ms": 2592.69
+}

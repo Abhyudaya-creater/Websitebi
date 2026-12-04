@@ -1,0 +1,45 @@
+name: Klaticrete Live Website BI - Scheduled Diagnostic Run
+
+on:
+  workflow_dispatch:
+    # Allows manual trigger from GitHub UI (Production cron runs via Google Cloud Scheduler)
+  # Uncomment below if scheduling via GitHub Actions instead of Cloud Scheduler:
+  # schedule:
+  #   - cron: '0 */6 * * *'
+
+permissions:
+  contents: read
+  id-token: write  # Required for Google Cloud Workload Identity Federation
+
+jobs:
+  run-diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+
+      - name: Authenticate to Google Cloud (Workload Identity Federation)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          project_id: 'martech-end-to-end-bi-project'
+
+      - name: Execute Standalone Diagnostic Runner
+        env:
+          GOOGLE_CLOUD_PROJECT: 'martech-end-to-end-bi-project'
+          BQ_DATASET_ID: 'klaticrete_website_bi'
+        run: |
+          python -m src.standalone_runner --url https://myklaticrete.com/
