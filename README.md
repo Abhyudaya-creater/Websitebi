@@ -1,4 +1,4 @@
-# WebsiteBI — Autonomous Website Reliability & MarTech BI Pipeline
+# WebsiteBI - Autonomous Website Reliability & MarTech BI Pipeline
 
 Autonomous, serverless synthetic diagnostic data pipeline and business intelligence platform built with **Python**, **Playwright (Headless Chromium)**, **Docker**, **Google Cloud Run Jobs**, **Cloud Scheduler**, **Google BigQuery**, and **Connected Sheets / Looker Studio**.
 
